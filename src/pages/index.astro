@@ -140,7 +140,7 @@ const gallery = [
             <a href={item.src} target="_blank" rel="noopener noreferrer" class="group overflow-hidden rounded-2xl border border-white/10 bg-[#111a2d] transition duration-300 hover:-translate-y-2 hover:border-violet-400/50">
               <div class="overflow-hidden">
                 <img
-                  src={item.src}
+                  src={`${import.meta.env.BASE_URL}${item.src.replace(/^\//, "")}`}
                   alt={item.title}
                   loading="lazy"
                   decoding="async"
@@ -168,7 +168,7 @@ const gallery = [
             {projects.map((p) => (
               <a href={`/projects/${p.id}`} class="group overflow-hidden rounded-2xl border border-white/10 bg-[#111a2d] transition duration-300 hover:-translate-y-2 hover:border-violet-400/50">
                 <div class="overflow-hidden bg-slate-800">
-                  <img src={p.data.cover} alt={p.data.title} loading="lazy" class="aspect-video w-full object-cover transition duration-500 group-hover:scale-105" />
+                  <img src={`${import.meta.env.BASE_URL}${p.data.cover.replace(/^\//, "")}`} alt={p.data.title} loading="lazy" class="aspect-video w-full object-cover transition duration-500 group-hover:scale-105" />
                 </div>
                 <div class="p-6">
                   <div class="mb-4 flex flex-wrap gap-2">
