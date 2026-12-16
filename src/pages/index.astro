@@ -229,3 +229,22 @@ const gallery = [
     </script>
   </main>
 </Layout>
+<audio id="bg-audio" src={`${import.meta.env.BASE_URL}bg-music.mp3`} loop preload="auto"></audio>
+
+<script>
+  const audio = document.getElementById("bg-audio") as HTMLAudioElement;
+  audio.volume = 0.6;
+
+  const events = ["pointerdown", "touchend", "keydown"];
+
+  const start = () => {
+    audio.play()
+      .then(() => {
+        events.forEach((e) => window.removeEventListener(e, start));
+      })
+      .catch(() => {});
+  };
+
+  events.forEach((e) => window.addEventListener(e, start));
+</script>
+
