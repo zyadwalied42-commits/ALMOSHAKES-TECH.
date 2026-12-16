@@ -1,0 +1,26 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<Layout title={project.data.title}>
+  <main class="max-w-3xl mx-auto p-6">
+    <a href="/" class="text-indigo-600">← رجوع</a>
+    <h1 class="text-3xl font-bold my-4">{project.data.title}</h1>
+    <img src={project.data.cover} alt={project.data.title} class="rounded-xl w-full mb-6" />
+    <div class="flex gap-2 mb-6">
+      {project.data.tags.map((t) => <span class="bg-neutral-200 rounded px-2 py-1 text-sm">{t}</span>)}
+    </div>
+    <article class="[&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-6 [&_h2]:mb-2 [&_p]:leading-8">
+      <Content />
+    </article>
+    {project.data.liveUrl && <a href={project.data.liveUrl} class="inline-block mt-6 bg-indigo-600 text-white rounded px-4 py-2">شوف المنصة</a>}
+  </main>
+</Layout>

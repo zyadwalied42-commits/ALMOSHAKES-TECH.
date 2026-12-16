@@ -1,0 +1,24 @@
+// شغّله بـ: node setup.mjs
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+
+const files = {
+  ".gitignore": "node_modules\ndist\n.astro\n",
+  "astro.config.mjs": "import { defineConfig } from \"astro/config\";\nimport mdx from \"@astrojs/mdx\";\nimport tailwindcss from \"@tailwindcss/vite\";\n\nexport default defineConfig({\n  integrations: [mdx()],\n  vite: { plugins: [tailwindcss()] },\n});\n",
+  "package.json": "{\n  \"name\": \"portfolio\",\n  \"type\": \"module\",\n  \"version\": \"0.0.1\",\n  \"scripts\": {\n    \"dev\": \"astro dev\",\n    \"build\": \"astro build\",\n    \"preview\": \"astro preview\"\n  },\n  \"dependencies\": {\n    \"@astrojs/mdx\": \"^4.0.0\",\n    \"@tailwindcss/vite\": \"^4.0.0\",\n    \"astro\": \"^5.0.0\",\n    \"tailwindcss\": \"^4.0.0\"\n  }\n}\n",
+  "public/images/math.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" fill=\"#6366f1\"/><text x=\"400\" y=\"235\" font-size=\"48\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"sans-serif\">Project Cover</text></svg>\n",
+  "src/content.config.ts": "import { defineCollection, z } from \"astro:content\";\nimport { glob } from \"astro/loaders\";\n\nconst projects = defineCollection({\n  loader: glob({ pattern: \"**/*.mdx\", base: \"./src/content/projects\" }),\n  schema: z.object({\n    title: z.string(),\n    category: z.enum([\"ads\", \"teachers\", \"shops\"]),\n    cover: z.string(),\n    tags: z.array(z.string()).default([]),\n    liveUrl: z.string().url().optional(),\n  }),\n});\n\nexport const collections = { projects };\n",
+  "src/content/projects/math-teacher.mdx": "---\ntitle: منصة مدرس رياضيات\ncategory: teachers\ncover: /images/math.svg\ntags: [Next.js, Stripe]\n---\n\n## المشكلة\nالمدرس كان بيبيع الحصص يدوي.\n\n## الحل\nمنصة فيها حجز وفيديوهات واختبارات.\n\n## النتيجة\nوفّر وقت التسجيل والدفع.\n",
+  "src/layouts/Layout.astro": "---\nimport \"../styles/global.css\";\nconst { title = \"معرض أعمالي\" } = Astro.props;\n---\n<html lang=\"ar\" dir=\"rtl\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width\" />\n    <title>{title}</title>\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link href=\"https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap\" rel=\"stylesheet\" />\n  </head>\n  <body class=\"bg-neutral-50 text-neutral-900\">\n    <slot />\n  </body>\n</html>\n",
+  "src/pages/index.astro": "---\nimport Layout from \"../layouts/Layout.astro\";\nimport { getCollection } from \"astro:content\";\nconst projects = await getCollection(\"projects\");\n---\n<Layout>\n  <main class=\"max-w-5xl mx-auto p-6\">\n    <h1 class=\"text-3xl font-bold mb-8\">أعمالي</h1>\n    <div class=\"grid gap-6 sm:grid-cols-2 lg:grid-cols-3\">\n      {projects.map((p) => (\n        <a href={`/projects/${p.id}`} class=\"block bg-white rounded-xl shadow hover:shadow-lg transition overflow-hidden\">\n          <img src={p.data.cover} alt={p.data.title} class=\"aspect-video object-cover w-full bg-neutral-200\" />\n          <div class=\"p-4 font-bold\">{p.data.title}</div>\n        </a>\n      ))}\n    </div>\n  </main>\n</Layout>\n",
+  "src/pages/projects/[slug].astro": "---\nimport Layout from \"../../layouts/Layout.astro\";\nimport { getCollection, render } from \"astro:content\";\n\nexport async function getStaticPaths() {\n  const projects = await getCollection(\"projects\");\n  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));\n}\n\nconst { project } = Astro.props;\nconst { Content } = await render(project);\n---\n<Layout title={project.data.title}>\n  <main class=\"max-w-3xl mx-auto p-6\">\n    <a href=\"/\" class=\"text-indigo-600\">← رجوع</a>\n    <h1 class=\"text-3xl font-bold my-4\">{project.data.title}</h1>\n    <img src={project.data.cover} alt={project.data.title} class=\"rounded-xl w-full mb-6\" />\n    <div class=\"flex gap-2 mb-6\">\n      {project.data.tags.map((t) => <span class=\"bg-neutral-200 rounded px-2 py-1 text-sm\">{t}</span>)}\n    </div>\n    <article class=\"[&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-6 [&_h2]:mb-2 [&_p]:leading-8\">\n      <Content />\n    </article>\n    {project.data.liveUrl && <a href={project.data.liveUrl} class=\"inline-block mt-6 bg-indigo-600 text-white rounded px-4 py-2\">شوف المنصة</a>}\n  </main>\n</Layout>\n",
+  "src/styles/global.css": "@import \"tailwindcss\";\nbody { font-family: \"Cairo\", sans-serif; }\n",
+  "tsconfig.json": "{\n  \"extends\": \"astro/tsconfigs/strict\",\n  \"include\": [\".astro/types.d.ts\", \"**/*\"],\n  \"exclude\": [\"dist\"]\n}\n",
+};
+
+for (const [path, content] of Object.entries(files)) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, content);
+  console.log('created', path);
+}
+console.log('\nDone! Now run: npm install && npm run dev');
