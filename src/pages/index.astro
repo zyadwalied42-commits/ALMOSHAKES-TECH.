@@ -42,8 +42,9 @@ const gallery = [
 
     <header class="relative z-10 border-b border-white/10 bg-[#080c18]/90">
       <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5">
-        <a href={import.meta.env.BASE_URL} class="text-2xl font-black tracking-wider">
-          ZYAD<span class="text-violet-400"> TECH</span>
+        <a href={import.meta.env.BASE_URL} class="flex items-center gap-3 text-2xl font-black tracking-wider">
+          <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="ALMOSHAKES-TECH" class="h-11 w-11 rounded-xl" />
+          <span>ZYAD<span class="text-violet-400"> TECH</span></span>
         </a>
         <div class="flex flex-wrap items-center gap-5 text-sm text-slate-300">
           <a href="#home" class="hover:text-violet-400">الرئيسية</a>
@@ -137,7 +138,7 @@ const gallery = [
 
         <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {gallery.map((item) => (
-            <a href={item.src} target="_blank" rel="noopener noreferrer" class="group overflow-hidden rounded-2xl border border-white/10 bg-[#111a2d] transition duration-300 hover:-translate-y-2 hover:border-violet-400/50">
+            <a href={`${import.meta.env.BASE_URL}${item.src.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer" class="group overflow-hidden rounded-2xl border border-white/10 bg-[#111a2d] transition duration-300 hover:-translate-y-2 hover:border-violet-400/50">
               <div class="overflow-hidden">
                 <img
                   src={`${import.meta.env.BASE_URL}${item.src.replace(/^\//, "")}`}
@@ -207,5 +208,20 @@ const gallery = [
     <footer class="px-5 py-8 text-center text-sm text-slate-500">
       © {new Date().getFullYear()} ALMOSHAKES-TECH — جميع الحقوق محفوظة
     </footer>
+<audio id="bg-audio" src={`${import.meta.env.BASE_URL}bg-music.mp3`} loop preload="none"></audio>
+    <button id="music-btn" type="button" aria-label="تشغيل الموسيقى" class="fixed bottom-5 left-5 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-violet-400/40 bg-[#111a2d]/90 text-xl shadow-lg transition hover:scale-110 hover:border-violet-400">🔇</button>
+    <script is:inline>
+      const audio = document.getElementById("bg-audio");
+      const btn = document.getElementById("music-btn");
+      audio.volume = 0.4;
+      btn.addEventListener("click", () => {
+        if (audio.paused) {
+          audio.play().then(() => { btn.textContent = "🔊"; }).catch(() => {});
+        } else {
+          audio.pause();
+          btn.textContent = "🔇";
+        }
+      });
+    </script>
   </main>
 </Layout>
