@@ -1,0 +1,173 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const projects = await getCollection("projects");
+
+const whatsapp = "https://wa.me/201204037590?text=" + encodeURIComponent("مرحبًا، أنا مهتم بخدمات ZYAD TECH وعايز أستفسر عن الأسعار والتفاصيل.");
+
+const services = [
+  {
+    icon: "🎨",
+    title: "تصميم جرافيك",
+    description: "تصميمات إبداعية وهوية بصرية ومحتوى بصري احترافي.",
+    number: "01"
+  },
+  {
+    icon: "📢",
+    title: "تصميم الإعلانات",
+    description: "إعلانات جذابة للمطاعم والكافيهات والمحلات التجارية.",
+    number: "02"
+  },
+  {
+    icon: "💻",
+    title: "تصميم المواقع والمنصات",
+    description: "مواقع ومنصات إلكترونية للمدرسين والشركات.",
+    number: "03"
+  }
+];
+---
+
+<Layout title="ZYAD TECH | معرض الأعمال">
+  <main class="min-h-screen overflow-hidden bg-[#080c18] text-white">
+
+    <header class="relative z-10 border-b border-white/10 bg-[#080c18]/90">
+      <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5">
+        <a href="/" class="text-2xl font-black tracking-wider">
+          ZYAD<span class="text-violet-400"> TECH</span>
+        </a>
+        <div class="flex flex-wrap items-center gap-5 text-sm text-slate-300">
+          <a href="#home" class="hover:text-violet-400">الرئيسية</a>
+          <a href="#services" class="hover:text-violet-400">خدماتي</a>
+          <a href="#projects" class="hover:text-violet-400">أعمالي</a>
+          <a href="#contact" class="hover:text-violet-400">تواصل معي</a>
+        </div>
+      </nav>
+    </header>
+
+    <section id="home" class="relative mx-auto max-w-6xl px-5 pb-24 pt-24 md:pb-32 md:pt-32">
+      <div class="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-violet-600/20 blur-[110px]"></div>
+      <div class="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-blue-600/20 blur-[110px]"></div>
+
+      <div class="relative max-w-3xl">
+        <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-400/10 px-4 py-2 text-sm text-violet-300">
+          <span class="h-2 w-2 rounded-full bg-violet-400"></span>
+          مرحبًا بك في عالمي الرقمي
+        </div>
+
+        <h1 class="text-5xl font-black leading-tight md:text-7xl">
+          أهلاً بك في
+          <span class="block bg-gradient-to-l from-blue-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">
+            ZYAD TECH
+          </span>
+        </h1>
+
+        <p class="mt-7 max-w-2xl text-lg leading-9 text-slate-400">
+          نصمم الأفكار ونحوّلها إلى تجارب رقمية مميزة؛ من التصميمات الإبداعية والإعلانات إلى المواقع والمنصات الإلكترونية.
+        </p>
+
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="#projects" class="rounded-xl bg-violet-600 px-7 py-4 font-bold shadow-lg shadow-violet-600/20 transition hover:-translate-y-1 hover:bg-violet-500">
+            استكشف أعمالي
+          </a>
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/15 px-7 py-4 font-bold text-slate-200 transition hover:border-green-400 hover:text-green-400">
+            تواصل عبر واتساب
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mt-20 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+          <div class="mb-3 text-3xl">🎨</div>
+          <h3 class="font-bold">تصميم إبداعي</h3>
+          <p class="mt-2 text-sm text-slate-400">أفكار بصرية مميزة.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+          <div class="mb-3 text-3xl">💻</div>
+          <h3 class="font-bold">حلول رقمية</h3>
+          <p class="mt-2 text-sm text-slate-400">مواقع ومنصات إلكترونية.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+          <div class="mb-3 text-3xl">🚀</div>
+          <h3 class="font-bold">تطور مستمر</h3>
+          <p class="mt-2 text-sm text-slate-400">كل مشروع بداية جديدة.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="border-y border-white/10 bg-[#0c1222] px-5 py-24">
+      <div class="mx-auto max-w-6xl">
+        <p class="mb-3 font-bold text-violet-400">WHAT I DO</p>
+        <h2 class="text-3xl font-black md:text-4xl">خدماتي</h2>
+        <p class="mt-4 text-slate-400">حلول إبداعية ورقمية تساعد مشروعك على الظهور بشكل مميز.</p>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          {services.map((service) => (
+            <div class="group rounded-2xl border border-white/10 bg-[#111a2d] p-7 transition duration-300 hover:-translate-y-2 hover:border-violet-400/50">
+              <div class="flex items-center justify-between">
+                <span class="text-4xl">{service.icon}</span>
+                <span class="text-sm font-bold text-violet-400">{service.number}</span>
+              </div>
+              <h3 class="mt-8 text-xl font-black">{service.title}</h3>
+              <p class="mt-4 min-h-16 leading-8 text-slate-400">{service.description}</p>
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="mt-6 inline-block font-bold text-violet-300 transition hover:text-white">
+                اطلب الخدمة ←
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="px-5 py-24">
+      <div class="mx-auto max-w-6xl">
+        <p class="mb-3 font-bold text-violet-400">PORTFOLIO</p>
+        <h2 class="text-3xl font-black md:text-4xl">أعمالي ومشاريعي</h2>
+        <p class="mt-4 text-slate-400">شاهد تفاصيل المشاريع والتجارب.</p>
+
+        {projects.length > 0 ? (
+          <div class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((p) => (
+              <a href={`/projects/${p.id}`} class="group overflow-hidden rounded-2xl border border-white/10 bg-[#111a2d] transition duration-300 hover:-translate-y-2 hover:border-violet-400/50">
+                <div class="overflow-hidden bg-slate-800">
+                  <img src={p.data.cover} alt={p.data.title} class="aspect-video w-full object-cover transition duration-500 group-hover:scale-105" />
+                </div>
+                <div class="p-6">
+                  <div class="mb-4 flex flex-wrap gap-2">
+                    {p.data.tags.map((tag) => (
+                      <span class="rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1 text-xs text-violet-300">{tag}</span>
+                    ))}
+                  </div>
+                  <h3 class="text-xl font-bold group-hover:text-violet-300">{p.data.title}</h3>
+                  <p class="mt-3 text-sm leading-7 text-slate-400">اضغط لاستكشاف تفاصيل المشروع ومعرفة المشكلة والحل والنتيجة.</p>
+                  <div class="mt-6 font-bold text-violet-300">عرض المشروع ←</div>
+                </div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="mt-8 rounded-2xl border border-white/10 p-8 text-slate-400">سيتم عرض المشاريع هنا قريبًا.</p>
+        )}
+      </div>
+    </section>
+
+    <section id="contact" class="border-y border-white/10 bg-[#0c1222] px-5 py-24">
+      <div class="mx-auto max-w-4xl rounded-3xl border border-violet-400/20 bg-gradient-to-br from-violet-500/10 to-blue-500/5 p-8 text-center md:p-14">
+        <div class="text-5xl">💬</div>
+        <p class="mt-6 font-bold text-violet-400">LET'S WORK TOGETHER</p>
+        <h2 class="mt-3 text-3xl font-black md:text-4xl">عندك فكرة؟ خلينا ننفذها!</h2>
+        <p class="mx-auto mt-5 max-w-xl leading-8 text-slate-400">
+          تواصل معنا لمناقشة مشروعك واختيار الخدمة المناسبة لاحتياجاتك.
+        </p>
+        <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center gap-3 rounded-xl bg-green-600 px-8 py-4 font-bold text-white transition hover:-translate-y-1 hover:bg-green-500">
+          <span>تواصل معنا عبر واتساب</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="px-5 py-8 text-center text-sm text-slate-500">
+      © {new Date().getFullYear()} ZYAD TECH — جميع الحقوق محفوظة
+    </footer>
+  </main>
+</Layout>

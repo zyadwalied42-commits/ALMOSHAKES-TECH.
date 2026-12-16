@@ -42,7 +42,7 @@ const gallery = [
 
     <header class="relative z-10 border-b border-white/10 bg-[#080c18]/90">
       <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5">
-        <a href="/" class="text-2xl font-black tracking-wider">
+        <a href={import.meta.env.BASE_URL} class="text-2xl font-black tracking-wider">
           ZYAD<span class="text-violet-400"> TECH</span>
         </a>
         <div class="flex flex-wrap items-center gap-5 text-sm text-slate-300">
@@ -166,7 +166,7 @@ const gallery = [
         {projects.length > 0 ? (
           <div class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((p) => (
-              <a href={`/projects/${p.id}`} class="group overflow-hidden rounded-2xl border border-white/10 bg-[#111a2d] transition duration-300 hover:-translate-y-2 hover:border-violet-400/50">
+              <a href={`${import.meta.env.BASE_URL}projects/${p.id}`} class="group overflow-hidden rounded-2xl border border-white/10 bg-[#111a2d] transition duration-300 hover:-translate-y-2 hover:border-violet-400/50">
                 <div class="overflow-hidden bg-slate-800">
                   <img src={`${import.meta.env.BASE_URL}${p.data.cover.replace(/^\//, "")}`} alt={p.data.title} loading="lazy" class="aspect-video w-full object-cover transition duration-500 group-hover:scale-105" />
                 </div>
